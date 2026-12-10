@@ -1,0 +1,120 @@
+{
+  "projection": {
+    "active_harmonic_order": 12,
+    "bounds_max": [
+      252.0,
+      8.479999542236328,
+      252.0
+    ],
+    "bounds_min": [
+      -252.0,
+      0.0,
+      -252.0
+    ],
+    "camera_aspect": 1.0,
+    "camera_distance": 1005.8433837890625,
+    "camera_fit_margin": 1.0800000429153442,
+    "camera_target": [
+      0.0,
+      4.239999771118164,
+      0.0
+    ],
+    "colors": "canonical-SurfaceReading",
+    "field_representation": "QuantizedMesh",
+    "holo_segment_count": 24,
+    "lighting": {
+      "ambient_intensity": 0.44999998807907104,
+      "clear_color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3400000035762787,
+        1.0
+      ],
+      "direct_intensity": 1.7999999523162842,
+      "environment_additive_fallback_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_direction": [
+        0.40824830532073975,
+        0.8164966106414795,
+        0.40824830532073975
+      ]
+    },
+    "materials": "canonical-MAT1",
+    "normals": "authored",
+    "requested_camera_distance": 1005.8433837890625,
+    "screen_space_ao_available": true,
+    "screen_space_ao_radius_m": 0.05000000074505806,
+    "screen_space_ao_samples": 12,
+    "screen_space_ao_strength": 0.75,
+    "shadows_available": true,
+    "tangents": "absent-renderer-derived",
+    "texture_coordinates": "absent",
+    "triangle_count": 1808,
+    "vertex_count": 918,
+    "vertical_tan_half_fov": 0.4142135679721832
+  },
+  "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
+  "schema": "synth.native-10d-preview/v1",
+  "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
+  "source": {
+    "bytes": 37248,
+    "path": "\\\\?\\C:\\github\\poiesis\\corridor-sw-wa-karri-coast-highway\\dist\\corridor-sw-wa-karri-coast-highway.10d",
+    "sha256": "1c1c4314d4d93cf080f894e7330987a21f96ea4de55e0507120df2b974f8b947"
+  },
+  "textures": {
+    "status": "no HMC supplied; renderer fallback textures may be used"
+  },
+  "views": [
+    {
+      "bytes": 142453,
+      "camera_distance_applied": 1005.8433837890625,
+      "camera_distance_requested": 1005.8433837890625,
+      "camera_pitch": 0.2800000011920929,
+      "camera_target": [
+        0.0,
+        4.239999771118164,
+        0.0
+      ],
+      "camera_yaw": 0.7200000286102295,
+      "file": "three-quarter-view-assumed.png",
+      "height": 2048,
+      "sha256": "42e7cdeab81c00cfde754419c1fbdbc937f363ee83d59f9405a768273ed49b61",
+      "width": 2048
+    },
+    {
+      "bytes": 97646,
+      "camera_distance_applied": 1005.8433837890625,
+      "camera_distance_requested": 1005.8433837890625,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        4.239999771118164,
+        0.0
+      ],
+      "camera_yaw": 1.5707963705062866,
+      "file": "side-view-assumed.png",
+      "height": 2048,
+      "sha256": "83354c8fed6d98a09eb39653363cb158e9707d3de619eab2e34676b3e62b9a70",
+      "width": 2048
+    },
+    {
+      "bytes": 95198,
+      "camera_distance_applied": 1005.8433837890625,
+      "camera_distance_requested": 1005.8433837890625,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        4.239999771118164,
+        0.0
+      ],
+      "camera_yaw": 0.0,
+      "file": "front-view-assumed.png",
+      "height": 2048,
+      "sha256": "29398c36a9a4a067bfa43df6596fdc611532a37edcd6fb60fdd4c90a0c0e9e83",
+      "width": 2048
+    }
+  ]
+}

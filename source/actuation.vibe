@@ -1,0 +1,70 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// corridor-sw-wa-karri-coast-highway corridor actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// Clips: beacon_yaw_dusk_advisory, flood_gauge_rise, vms_panel_hinge, wet_sheen_settle.
+// Morphs: WetBitumenRainSheen, BeaconLampPulse.
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return {
+        entity_iri: "https://qualia.poiesis.org/entities/corridor-sw-wa-karri-coast-highway",
+        domain: "made_world",
+        grounded_datum_y_m: terrain_y,
+        mechanism_state: "open_carriageway",
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, wetness_01: f64) {
+    let two_pi = 6.283185307179586;
+    let beacon = 0.5 + 0.5 * math.sin(two_pi * 0.5 * time_s);
+    return {
+        clip_beacon_yaw_dusk_advisory: beacon,
+        clip_flood_gauge_rise: clamp(wetness_01, 0.0, 1.0),
+        morph_WetBitumenRainSheen: clamp(wetness_01, 0.0, 1.0),
+        morph_BeaconLampPulse: beacon,
+        traffic_speed_ms: clamp(speed_ms, 0.0, 36.0)
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let near_bay = if distance_m < 40.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        proximity: near_bay,
+        named_triggers: "trigger_corridor_waypoint_enter trigger_rest_bay_pullover trigger_wildlife_dusk_advisory trigger_epoch_roadworks_or_upgrade",
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, daylight_01: f64) {
+    let dusk = 1.0 - clamp(daylight_01, 0.0, 1.0);
+    return {
+        macro_id: macro_id,
+        wildlife_advisory_lamp: dusk,
+        epoch_blend: clamp(daylight_01, 0.0, 1.0)
+    };
+}
+
+pure fn summarize_observation(load_01: f64, visitors: f64) {
+    return {
+        entity_iri: "https://qualia.poiesis.org/entities/corridor-sw-wa-karri-coast-highway",
+        asset_class: "prop_structure",
+        load_01: clamp(load_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "corridor-sw-wa-karri-coast-highway public corridor grounded at y=0; triggers trigger_corridor_waypoint_enter trigger_rest_bay_pullover trigger_wildlife_dusk_advisory trigger_epoch_roadworks_or_upgrade"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2013.0);
+let sample_tick = on_tick(16.0, 1.0, 0.35);
+let sample_trigger = on_trigger(1.0, 12.0);
+let sample_macro = on_macro(1.0, 0.25);
+let sample_summary = summarize_observation(0.4, 2.0);
